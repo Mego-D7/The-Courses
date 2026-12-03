@@ -1,4 +1,5 @@
-1-Burpsuite
+Recon > Hackvister, FOCA, webarchive script
+1-Burpsuite 
 
 2-Amass
 example: amass enum -passive -d example.com,test.com,target.org
