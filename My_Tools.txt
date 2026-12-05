@@ -1,4 +1,4 @@
-Recon > Shodan, Censys.io Hackvister, Pastebin (Data Leaked), site:(have i been pwned), FOCA, webarchive script, Github Recon (manual, gitrob, gitleaks), stackoverflow
+Recon > Shodan, Censys.io Hackvister, Pastebin (Data Leaked), site:(have i been pwned), FOCA, webarchive script, Github Recon (manual, gitrob, gitleaks), stackoverflow, DNS enumeration
 1-Burpsuite 
 
 2-Amass
