@@ -1,8 +1,30 @@
-Recon > Hackvister, FOCA, webarchive script
+Recon > Hackvister, FOCA, webarchive script, whois and asn number of cidr by amass,
 1-Burpsuite 
 
 2-Amass
-example: amass enum -passive -d example.com,test.com,target.org
+Active : amass enum -active -d example.com,test.com,target.org
+
+1.Full Active Scan
+amass intel -active -asn 15169 -ip
+> Uses active techniques (such as certificate grabbing and other active methods) to discover more assets and show their IP addresses.
+
+Passive : amass enum -passive -d example.com,test.com,target.org
+
+1. Reverse WHOIS
+amass intel -whois -d example.com
+> Uses Reverse WHOIS to find other domains that may belong to the same company or owner. It helps you discover more root domains related to your target.
+
+2. Search by Organization
+amass intel -org "Google"
+> Searches for the organization's name and finds the ASN numbers that belong to that company. These ASNs can be used to discover more network assets. 
+
+3. Search by ASN
+amass intel -asn 15169
+> Searches an ASN and finds domains, IP addresses, or other assets that are connected to this network.
+
+4. Search by CIDR
+amass intel -cidr 104.154.0.0/15
+> Searches an IP range (CIDR) to find domains or hosts that belong to that network.
 
 3-Katana
 example: katana -u "http://192.168.1.10" -H "Cookie: PHPSESSID=nnibls7dak1losghr7q6hbt6j6; security=low" -rl 5 -delay 1 -timeout 30 -d 5 -headless
