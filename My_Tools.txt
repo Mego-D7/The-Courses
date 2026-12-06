@@ -1,6 +1,6 @@
 Recon > 1SR-Enumeration.md , exploit db
 nmap is specific and accurate, masscan is fast for scan
-nbtscan for smb
+nbtscan for smb , enum4linux, nessus scanner
 
 1-Burpsuite 
 
