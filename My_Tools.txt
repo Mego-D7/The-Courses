@@ -1,4 +1,4 @@
-Recon > 1SR-Enumeration.md
+Recon > 1SR-Enumeration.md , exploit db
 1-Burpsuite 
 
 2-Amass
