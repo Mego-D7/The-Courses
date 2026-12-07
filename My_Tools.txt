@@ -3,6 +3,7 @@ nmap is specific and accurate, masscan is fast for scan
 nbtscan for smb , enum4linux, nessus scanner
 
 1-Burpsuite 
+nikto
 
 2-Amass
 Active : amass enum -active -d example.com,test.com,target.org
