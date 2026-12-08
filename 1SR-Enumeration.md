@@ -26,6 +26,9 @@ A practical reconnaissance cheat sheet for quick review and field use.
 ```bash
 whois example.com
 ```
+```bash
+whois -h whois.cymru.com " -v <IP>"
+```
 
 ### Useful Information
 - Domain Name
