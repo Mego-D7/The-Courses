@@ -287,7 +287,7 @@ nc -lvnp 4444
 
 ---
 
-## 9. Interactive like (SSH or Terminal) :
+## 10. Interactive like (SSH or Terminal) :
 
 **Step 1:**
 
