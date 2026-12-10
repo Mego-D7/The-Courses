@@ -287,6 +287,34 @@ nc -lvnp 4444
 
 ---
 
+## 9. Interactive like (SSH or Terminal) :
+
+**Step 1:**
+
+```bash
+python -c 'import pty; pty.spawn("/bin/bash")'
+```
+
+**Step 2:**
+
+```bash
+Ctr + Z
+```
+
+**Step 3:**
+
+```bash
+stty row -echo
+```
+
+**Step 4:**
+
+```bash
+fg
+```
+
+---
+
 ## ⚠️ Disclaimer
 
 > This cheat sheet is provided for **educational purposes** and **authorized penetration testing** only.  
