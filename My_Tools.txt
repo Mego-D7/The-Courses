@@ -1,6 +1,40 @@
 nikto, nessus scanner
 passanti > veil, empire, shellter, the fat rat
 
+SearchSploit
+What is SearchSploit?
+SearchSploit is the offline CLI for Exploit-DB. It searches a local database of public exploits, shellcodes, and PoCs based on software name, version, or CVE.
+
+Common Options
+Option	Description
+-u	Update local database
+-m	Copy exploit locally
+-x	View exploit
+-p	Show exploit path
+-t	Search titles only
+-e	Exact match
+--cve	Search by CVE ID
+--nmap	Parse Nmap XML
+
+example: 
+# Search for RCE exploit
+searchsploit apache rce
+
+# Copy exploit locally
+searchsploit -m <EDB-ID>
+
+# Edit exploit to match target
+nano <exploit_file>
+
+# Modify:
+# - Target IP
+# - Port
+# - URL/Parameters
+# - Credentials (if needed)
+
+# Run exploit
+python3 <exploit_file>
+
 LFISuite
 Basic Usage
 python lfisuite.py
