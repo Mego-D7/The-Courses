@@ -1,6 +1,41 @@
 nikto, nessus scanner
 passanti > veil, empire, shellter, the fat rat
 
+LFISuite
+Basic Usage
+python lfisuite.py
+
+Target Example
+http://target.com/index.php?page=
+
+Common Modules
+Module	Purpose	Expected Result
+Auto Detect	Detect OS & Traversal	Linux / Windows
+File Read	Read Sensitive Files	/etc/passwd, win.ini, Config Files
+PHP Filter	Read PHP Source	Source Code Disclosure
+Log Poisoning	Attempt LFI → RCE	Web Shell / RCE
+Session Poisoning	Attempt LFI → RCE	Web Shell / RCE
+Payload Generator	Generate LFI Payloads	Working Traversal Payload
+Common Files
+Linux
+/etc/passwd
+/etc/shadow
+/etc/hosts
+/etc/apache2/apache2.conf
+/var/log/apache2/access.log
+
+Windows
+C:\Windows\win.ini
+C:\Windows\System32\drivers\etc\hosts
+C:\xampp\apache\logs\access.log
+
+Useful PHP Wrappers
+Wrapper	Purpose
+php://filter	Read PHP Source
+php://input	POST Injection
+data://	Inline Payload
+expect://	Command Execution (Rare)
+
 enum4linux
 What is enum4linux?
 enum4linux is an SMB enumeration tool used to gather information from Windows systems over SMB (ports 139/445). It combines several SMB/RPC enumeration techniques into a single tool.
