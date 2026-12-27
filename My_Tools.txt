@@ -1,7 +1,3 @@
-Recon > 1SR-Enumeration.md , exploit db
-
-./linpeas.sh | grep -Ei "sudo|SUID|Capabilities|Cron|Writable|Password|SSH|Docker|LXD|Kernel|NFS"
-
 nbtscan for smb , enum4linux
 lfisuite
 nikto, nessus scanner
