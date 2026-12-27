@@ -1,7 +1,36 @@
-nbtscan for smb , enum4linux
-lfisuite
 nikto, nessus scanner
 passanti > veil, empire, shellter, the fat rat
+
+enum4linux
+What is enum4linux?
+enum4linux is an SMB enumeration tool used to gather information from Windows systems over SMB (ports 139/445). It combines several SMB/RPC enumeration techniques into a single tool.
+Most Useful Commands
+Command	Purpose	Data Collected	Next Step
+enum4linux -a <IP>	Full Enumeration	Users, Groups, Shares, OS, Domain, Password Policy	Start Here
+enum4linux -U <IP>	Enumerate Users	Local/Domain Users	Password Attack
+enum4linux -G <IP>	Enumerate Groups	Windows Groups	Privilege Analysis
+enum4linux -S <IP>	Enumerate Shares	SMB Shares	smbclient
+enum4linux -P <IP>	Password Policy	Lockout, Min Length	Password Spraying
+enum4linux -D <IP>	Domain Info	Domain Name & SID	AD Enumeration
+enum4linux -o <IP>	OS Information	Windows Version	Choose Exploits
+enum4linux -u USER -p PASS <IP>	Authenticated Enumeration	More Detailed Results	Full Enumeration
+Common Options
+Option	Description
+-a	Run all major enumeration modules
+-U	Enumerate users
+-G	Enumerate groups
+-S	Enumerate shares
+-P	Display password policy
+-D	Display domain information
+-o	Display operating system information
+-u	Specify username
+-p	Specify password
+Typical Workflow
+# Anonymous Enumeration
+enum4linux -a 192.168.1.10
+
+# If credentials are found
+enum4linux -u john -p Password123 -a 192.168.1.10
 
 1-Burpsuite 
 
