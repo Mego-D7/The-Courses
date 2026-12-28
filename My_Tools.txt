@@ -1,74 +1,62 @@
-nikto, nessus scanner
+Nessus Scanner
+
+Nessus is different from the other tools because it's not command-line, it has a web interface (GUI). Here's how to use it:
+
+1. Start the service
+sudo systemctl start nessusd
+2. Open the interface
+
+Go to your browser:
+
+https://localhost:8834
+
+(login with your account, or create one the first time)
+
+3. Create a new scan
+
+In the interface:
+
+Click New Scan
+Choose a scan type, the common ones are:
+Basic Network Scan → general full check
+Advanced Scan → you control every detail manually
+Web Application Tests → made for websites
+4. Set the target
+
+In the Targets field, put the IP or domain:
+
+192.168.1.10
+
+or a full range:
+
+192.168.1.0/24
+5. Run the scan
+
+Click Save, then Launch.
+
+6. Read the results
+
+When it finishes, you get a report with vulnerabilities sorted by severity:
+
+🔴 Critical
+🟠 High
+🟡 Medium
+🟢 Low
+⚪ Info
+
+Each one shows an explanation, the CVE (if there is one), and how to fix it.
+
+Idea: Nessus is a full vulnerability scanner, usually used early in a pentest to get a general picture of the weaknesses in a network/server, before doing manual exploitation with other tools.
+
+Nikto
+nikto -h "http://target.com" -C all
+
+Idea: Automated web server scanner — checks for outdated software, dangerous files, misconfigurations, and common vulnerabilities on the target server. -C all tells it to also check all CGI directories.
 
 LFISuite
-Purpose: An automated Local File Inclusion (LFI) vulnerability scanner and exploitation tool. It can detect LFI flaws in web applications and attempt to escalate file reading into remote code execution (RCE).
-
-Key Commands:
-
-Command	Purpose
-python lfisuite.py	Launch interactive menu
-python3 lfisuite.py	Launch with Python 3 (some versions)
-Select Auto-Hack	Automatically try all attack vectors
-Enter reverseshell	Obtain reverse shell after getting LFI shell
-Example:
-
-bash
-# Start the tool
 python lfisuite.py
 
-# Target example (entered within the tool)
-http://target.com/index.php?page=
-
-# After selecting Auto-Hack, the tool automatically tries:
-# /proc/self/environ, php://filter, php://input, access logs, etc.
-
-# After obtaining LFI shell, enter:
-reverseshell
-# Requires local listener: nc -lvp 4444
-LFISuite supports 8 attack vectors: /proc/self/environ, php://filter, php://input, /proc/self/fd, access log poisoning, phpinfo(), data://, expect://. Auto-Hack mode will try these vectors in sequence until one succeeds.
-
-Common Modules
-Module	Purpose	Expected Result
-Auto Detect	Detect OS and traversal capability	Linux / Windows
-File Read	Read sensitive files	/etc/passwd, win.ini, config files
-PHP Filter	Read PHP source code	Source code disclosure
-Log Poisoning	Attempt LFI → RCE	Web Shell / RCE
-Session Poisoning	Attempt LFI → RCE	Web Shell / RCE
-Payload Generator	Generate LFI payloads	Working traversal payload
-Common Files
-Linux:
-
-text
-/etc/passwd
-/etc/shadow
-/etc/hosts
-/etc/apache2/apache2.conf
-/var/log/apache2/access.log
-Windows:
-
-text
-C:\Windows\win.ini
-C:\Windows\System32\drivers\etc\hosts
-C:\xampp\apache\logs\access.log
-These paths are used for path traversal testing. If the LFI vulnerability exists, the content of the above files can be read.
-
-Useful PHP Wrappers
-Wrapper	Purpose
-php://filter	Read PHP source code (base64 encoding bypasses direct execution)
-php://input	POST injection, execute PHP code in request body
-data://	Inline payload, execute code directly in URL
-expect://	Command execution (rare, requires extension support)
-Example (reading PHP source code with php://filter):
-
-bash
-# Request
-http://target.com/index.php?page=php://filter/convert.base64-encode/resource=index.php
-
-# The returned base64 string, after decoding, is the source code of index.php
-echo "PD9waHA..." | base64 -d
-php://filter is the most commonly used wrapper because it allows reading PHP source code without executing it. php://input combined with POST requests can directly execute code. data:// and expect:// are less commonly used due to configuration restrictions.
-
----------------------------------
+Idea: Interactive LFI scanner/exploit tool — you launch it, enter the target URL, then pick from a menu (File Read, PHP Filter, Log Poisoning, Auto-Hack...). Auto-Hack tries all vectors automatically, and if it gets a shell you type reverseshell (with a listener ready: nc -lvp 4444) to upgrade it.
 
 1-Burpsuite 
 
