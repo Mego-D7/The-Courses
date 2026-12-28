@@ -16,6 +16,8 @@
    - [Shellter](#shellter)
    - [Veil](#veil)
    - [Disclaimer](#disclaimer)
+3. [Wireshark Filters] 
+   - [WhatsApp Caller IP Capture](#wireshark-filter--whatsapp-caller-ip-capture)
 
 ---
 
@@ -269,6 +271,23 @@ This creates a PowerShell payload that connects back to `10.0.0.1` on port `4444
 
 ---
 
-## Disclaimer
+## Wireshark Filter — WhatsApp Caller IP Capture
 
-These tools are provided for **authorized security testing and educational purposes only**. Usage against systems without explicit permission is illegal. The authors assume no liability for misuse.
+> **Purpose:** Capture the public IP address of the remote party during a WhatsApp call by filtering STUN binding requests in Wireshark.
+
+### Filter
+
+```text
+stun && !(ip.src == <local-ip>) && stun.type == 0x0101
+```
+
+Replace `<local-ip>` with your own machine's IP address (the one doing the call).
+
+### What Each Part Does
+
+| Part | Meaning |
+|------|---------|
+| `stun` | Matches STUN protocol traffic (used by WhatsApp for NAT traversal / call setup) |
+| `!(ip.src == <local-ip>)` | Excludes packets originating from your own IP — leaves only the remote side |
+| `stun.type == 0x0101` | Matches Binding Request messages — the STUN message type used during call negotiation |
+```
