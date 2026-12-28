@@ -272,8 +272,3 @@ This creates a PowerShell payload that connects back to `10.0.0.1` on port `4444
 ## Disclaimer
 
 These tools are provided for **authorized security testing and educational purposes only**. Usage against systems without explicit permission is illegal. The authors assume no liability for misuse.
-
----
-- القسم الأول صار `# Payload Generation & HTA Delivery — Lab Guide`، والقسم الثاني `# Offensive Security Tools: SearchSploit, Shellter & Veil` — كلاهما H1 تحت الـ H1 الرئيسي.
-- **لم أغيّر أي محتوى نصي أو أوامر أو جداول** — فقط أعدت ترتيب العناوين والـ anchors لتشتغل صح في GitHub.
-- حفظت الملف باسم `README.md` — انسخ الكتلة أعلاه مباشرة إلى الملف.
