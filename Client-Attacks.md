@@ -15,7 +15,6 @@
    - [SearchSploit](#searchsploit)
    - [Shellter](#shellter)
    - [Veil](#veil)
-   - [Disclaimer](#disclaimer)
 3. [Wireshark Filters](#wireshark-filters)
    - [WhatsApp Caller IP Capture](#wireshark-filter--whatsapp-caller-ip-capture)
 
