@@ -1,4 +1,4 @@
-# Recon README
+# Recon 
 
 A practical reconnaissance cheat sheet for quick review and field use.
 
@@ -6,17 +6,16 @@ A practical reconnaissance cheat sheet for quick review and field use.
 1. [WHOIS](#1-whois)
 2. [Amass](#2-amass)
 3. [DNS Enumeration](#3-dns-enumeration)
-4. [Shodan](#4-shodan)
-5. [Censys.io](#5-censysio)
-6. [Hackvister / Hackviser](#6-hackvister--hackviser)
-7. [theHarvester](#7-theharvester)
-8. [Pastebin (Data Leaked)](#8-pastebin-data-leaked)
-9. [Have I Been Pwned](#9-have-i-been-pwned)
-10. [FOCA](#10-foca)
-11. [Web Archive / Wayback](#11-web-archive--wayback)
-12. [GitHub Recon](#12-github-recon)
-13. [Stack Overflow](#13-stack-overflow)
-14. [Quick Workflow](#quick-workflow)
+4. [theHarvester](#4-theharvester)
+5. [Shodan](#5-shodan)
+6. [Censys.io](#6-censysio)
+7. [Web Archive / Wayback](#7-web-archive--wayback)
+8. [GitHub Recon](#8-github-recon)
+9. [Pastebin (Data Leaked)](#9-pastebin-data-leaked)
+10. [Have I Been Pwned](#10-have-i-been-pwned)
+11. [FOCA](#11-foca)
+12. [Stack Overflow](#12-stack-overflow)
+13. [enum4linux](#13-enum4linux)
 
 ---
 
@@ -158,7 +157,34 @@ Collect DNS information to discover the target's infrastructure, subdomains, mai
 
 ---
 
-## 4- Shodan
+## 4- theHarvester
+
+### What is it?
+A passive recon tool for collecting emails, subdomains, hosts, people names, and DNS-related data from public sources.
+
+### Useful Data
+- Emails
+- Subdomains
+- Hosts
+- Employee names
+- DNS records
+- Public sources
+
+### Commands
+```bash
+theHarvester -d example.com -b all
+theHarvester -d example.com -b google
+theHarvester -d example.com -b bing
+```
+
+### Use It For
+- Quick target profiling
+- Finding subdomains and emails
+- Feeding results into Amass, DNS tools, and GitHub searches
+
+---
+
+## 5- Shodan
 
 ### What is it?
 Search engine for internet-exposed devices and services. It is useful for finding open ports, service banners, hostnames, screenshots, and for filtering results by domain, ASN, product, or page title.
@@ -199,7 +225,7 @@ product:
 
 ---
 
-## 5- Censys.io
+## 6- Censys.io
 
 ### What is it?
 Search engine for hosts, certificates, DNS names, and exposed services. It helps pivot from one asset to related ones.
@@ -234,123 +260,7 @@ names:
 
 ---
 
-## 6- Hackvister / Hackviser
-
-### What is it?
-A training / practice platform rather than a live recon tool.
-
-### Practical Use
-- Use it for practice labs
-- Train recon workflow safely
-- Search the site by keyword or tag if that is the platform you mean
-
-### Use It For
-- Safe recon practice
-- Repeating the same workflow on labs
-- Building skill before touching real targets
-
----
-
-## 7- theHarvester
-
-### What is it?
-A passive recon tool for collecting emails, subdomains, hosts, people names, and DNS-related data from public sources.
-
-### Useful Data
-- Emails
-- Subdomains
-- Hosts
-- Employee names
-- DNS records
-- Public sources
-
-### Commands
-```bash
-theHarvester -d example.com -b all
-theHarvester -d example.com -b google
-theHarvester -d example.com -b bing
-```
-
-### Use It For
-- Quick target profiling
-- Finding subdomains and emails
-- Feeding results into Amass, DNS tools, and GitHub searches
-
----
-
-## 8- Pastebin (Data Leaked)
-
-### What is it?
-A public paste service where leaked notes, configs, snippets, and credentials may appear.
-
-### Useful Data
-- Leaked credentials
-- API keys
-- Internal notes
-- Config fragments
-- Usernames / emails
-
-### Commands / Dorks
-```bash
-site:pastebin.com "example.com"
-site:pastebin.com "api_key" OR "secret"
-site:pastebin.com "example.com" -tutorial
-curl "https://psbdmp.ws/api/search/v3/target@example.com" | jq .
-```
-
-### Use It For
-- Leak hunting
-- Finding reused usernames
-- Discovering exposed internal strings
-
----
-
-## 9- Have I Been Pwned
-
-### What is it?
-A breach-exposure checker for emails and verified domains.
-
-### Useful Data
-- Breached email addresses
-- Breach names
-- Exposure scope
-
-### Commands / Use
-```bash
-curl -H "hibp-api-key: KEY" -H "User-Agent: App" https://haveibeenpwned.com/api/v3/breachedaccount/test@example.com
-curl https://api.pwnedpasswords.com/range/5BAA6
-site:haveibeenpwned.com "breaches"
-```
-
-### Use It For
-- Domain breach checks
-- Password reuse risk review
-- Incident response planning
-
----
-
-## 10- FOCA
-
-### What is it?
-A metadata extraction and document analysis tool for Windows.
-
-### Practical Use
-- Create a project for the domain
-- Search public documents
-- Download files
-- Extract metadata
-- Resolve names to IPs
-
-### Useful Data
-- Metadata
-- Usernames
-- Software versions
-- File paths
-- Hidden URLs and internal clues
-
----
-
-## 11- Web Archive / Wayback
+## 7- Web Archive / Wayback
 
 ### What is it?
 Archived snapshots of websites and old URLs.
@@ -372,7 +282,7 @@ curl -X POST https://web.archive.org/save/https://example.com
 
 ---
 
-## 12- GitHub Recon
+## 8- GitHub Recon
 
 ### What is it?
 Public GitHub search and repository analysis to find code, secrets, configs, and internal references.
@@ -408,7 +318,79 @@ gitrob -github-access-token TOKEN org
 
 ---
 
-## 13- Stack Overflow
+## 9- Pastebin (Data Leaked)
+
+### What is it?
+A public paste service where leaked notes, configs, snippets, and credentials may appear.
+
+### Useful Data
+- Leaked credentials
+- API keys
+- Internal notes
+- Config fragments
+- Usernames / emails
+
+### Commands / Dorks
+```bash
+site:pastebin.com "example.com"
+site:pastebin.com "api_key" OR "secret"
+site:pastebin.com "example.com" -tutorial
+curl "https://psbdmp.ws/api/search/v3/target@example.com" | jq .
+```
+
+### Use It For
+- Leak hunting
+- Finding reused usernames
+- Discovering exposed internal strings
+
+---
+
+## 10- Have I Been Pwned
+
+### What is it?
+A breach-exposure checker for emails and verified domains.
+
+### Useful Data
+- Breached email addresses
+- Breach names
+- Exposure scope
+
+### Commands / Use
+```bash
+curl -H "hibp-api-key: KEY" -H "User-Agent: App" https://haveibeenpwned.com/api/v3/breachedaccount/test@example.com
+curl https://api.pwnedpasswords.com/range/5BAA6
+site:haveibeenpwned.com "breaches"
+```
+
+### Use It For
+- Domain breach checks
+- Password reuse risk review
+- Incident response planning
+
+---
+
+## 11- FOCA
+
+### What is it?
+A metadata extraction and document analysis tool for Windows.
+
+### Practical Use
+- Create a project for the domain
+- Search public documents
+- Download files
+- Extract metadata
+- Resolve names to IPs
+
+### Useful Data
+- Metadata
+- Usernames
+- Software versions
+- File paths
+- Hidden URLs and internal clues
+
+---
+
+## 12- Stack Overflow
 
 ### What is it?
 Public Q&A site that can reveal technology stack, error messages, and code patterns.
@@ -429,30 +411,45 @@ site:stackoverflow.com "API_KEY" OR "secret"
 
 ---
 
-## Quick Workflow
+## 13- enum4linux
 
-```text
-WHOIS
-   ↓
-Amass
-   ↓
-DNS Enumeration
-   ↓
-theHarvester
-   ↓
-Shodan / Censys
-   ↓
-Wayback
-   ↓
-GitHub Recon
-   ↓
-Pastebin / HIBP
-   ↓
-FOCA
-   ↓
-Stack Overflow
-   ↓
-Nmap
-   ↓
-HTTP Enumeration
+### What is enum4linux?
+enum4linux is an SMB enumeration tool used to gather information from Windows systems over SMB (ports 139/445). It combines several SMB/RPC enumeration techniques into a single tool.
+
+### Most Useful Commands
+
+| Command | Purpose | Data Collected | Next Step |
+|---------|---------|---------------|-----------|
+| `enum4linux -a <IP>` | Full Enumeration | Users, Groups, Shares, OS, Domain, Password Policy | Start Here |
+| `enum4linux -U <IP>` | Enumerate Users | Local/Domain Users | Password Attack |
+| `enum4linux -G <IP>` | Enumerate Groups | Windows Groups | Privilege Analysis |
+| `enum4linux -S <IP>` | Enumerate Shares | SMB Shares | smbclient |
+| `enum4linux -P <IP>` | Password Policy | Lockout, Min Length | Password Spraying |
+| `enum4linux -D <IP>` | Domain Info | Domain Name & SID | AD Enumeration |
+| `enum4linux -o <IP>` | OS Information | Windows Version | Choose Exploits |
+| `enum4linux -u USER -p PASS <IP>` | Authenticated Enumeration | More Detailed Results | Full Enumeration |
+
+### Common Options
+
+| Option | Description |
+|--------|-------------|
+| `-a` | Run all major enumeration modules |
+| `-U` | Enumerate users |
+| `-G` | Enumerate groups |
+| `-S` | Enumerate shares |
+| `-P` | Display password policy |
+| `-D` | Display domain information |
+| `-o` | Display operating system information |
+| `-u` | Specify username |
+| `-p` | Specify password |
+
+### Typical Workflow
+```bash
+# Anonymous Enumeration
+enum4linux -a 192.168.1.10
+
+# If credentials are found
+enum4linux -u john -p Password123 -a 192.168.1.10
 ```
+
+---
